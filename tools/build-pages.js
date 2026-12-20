@@ -94,9 +94,9 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow">Business dashboards, made simple</span>
+      <span class="eyebrow">Right Data. Right People. Better Decisions.</span>
       <h1>Your whole business, <em>in one clear summary</em></h1>
-      <p class="lead">SaarBI turns your sales, purchase and accounts data into live dashboards. Owners see everything. The purchase manager sees only purchase data, each salesperson sees only their own sales, and the finance team sees profit and loss, GST, income tax (ITR) and other finance figures.</p>
+      <p class="lead">Convert your sales, purchase, and financial data into live dashboards with role-based access. Business owners get the complete picture, purchase managers track procurement, salespeople monitor their individual performance, and finance teams manage P&amp;L, GST, ITR, and other financial insights.</p>
       <div class="btns"><a class="btn" href="contact.html#book">Book a free demo</a><a class="btn ghost" href="demo/" target="_blank" rel="noopener">Try the live demo</a></div>
       <ul class="points"><li>No software to install</li><li>Works with Excel and Google Sheets</li><li>Amounts in lakh and crore</li></ul>
     </div>
