@@ -39,6 +39,7 @@ function page({ file, title, desc, body }) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${DOMAIN}/img/overview.jpg">
 <meta name="theme-color" content="#14532d">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
