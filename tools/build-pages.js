@@ -24,7 +24,7 @@ const NAV = [['index.html', 'Home'], ['features.html', 'Features'], ['pricing.ht
 
 function page({ file, title, desc, body }) {
   const nav = NAV.map(([h, t]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${t}</a>`).join('');
-  const url = DOMAIN + '/' + (file === 'index.html' ? '' : file);
+  const url = DOMAIN + '/' + (file === 'index.html' ? '' : file.replace('.html', ''));
   return `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -409,9 +409,12 @@ pages.push({ file: 'terms.html', title: 'Terms of use: SaarBI', desc: 'Terms for
   <p>Reach us using the details on our <a href="contact.html">contact page</a>.</p>
 </div></section>` });
 
-for (const p of pages) fs.writeFileSync(path.join(OUT, p.file), page(p));
-fs.writeFileSync(path.join(OUT, '404.html'), page({ file: '404.html', title: 'Page not found: SaarBI', desc: 'Page not found', body: `<section class="center"><div class="wrap"><h1>Page not found</h1><p class="lead">This page does not exist. It may have moved.</p><div class="btns" style="justify-content:center"><a class="btn" href="/">Go to the home page</a></div></div></section>` }));
+// Clean addresses: link to /features instead of features.html (GitHub Pages serves both).
+const clean = html => html.replace(/href="([a-z0-9-]+)\.html(#[a-z0-9-]+)?"/g, (m, f, h) => `href="/${f === 'index' ? '' : f}${h || ''}"`)
+  .replace(/(href|src)="(style\.css|site\.js|favicon\.svg|img\/|demo\/)/g, '$1="/$2');
+for (const p of pages) fs.writeFileSync(path.join(OUT, p.file), clean(page(p)));
+fs.writeFileSync(path.join(OUT, '404.html'), clean(page({ file: '404.html', title: 'Page not found: SaarBI', desc: 'Page not found', body: `<section class="center"><div class="wrap"><h1>Page not found</h1><p class="lead">This page does not exist. It may have moved.</p><div class="btns" style="justify-content:center"><a class="btn" href="/">Go to the home page</a></div></div></section>` })));
 fs.writeFileSync(path.join(OUT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#14532d"/><path d="M9 24v-7M16 24V9M23 24v-10" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /demo/\nSitemap: ${DOMAIN}/sitemap.xml\n`);
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + pages.map(p => `  <url><loc>${DOMAIN}/${p.file === 'index.html' ? '' : p.file}</loc></url>`).join('\n') + `\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + pages.map(p => `  <url><loc>${DOMAIN}/${p.file === 'index.html' ? '' : p.file.replace('.html', '')}</loc></url>`).join('\n') + `\n</urlset>\n`);
 console.log('built', pages.length, 'pages');
