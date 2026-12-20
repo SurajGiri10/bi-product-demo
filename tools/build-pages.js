@@ -2,7 +2,7 @@
 // Run: node tools/build-pages.js   (writes the .html files next to style.css)
 const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, '..');
-const DOMAIN = 'https://saarbi.in';
+const DOMAIN = 'https://www.saarbi.in';
 
 const icon = {
   chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
