@@ -91,7 +91,7 @@ const cta = `
 const pages = [];
 
 // ---------------- HOME ----------------
-pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian companies', desc: 'SaarBI turns your sales and purchase data from Excel, Google Sheets and Tally into clear dashboards. Every employee sees only the numbers they are allowed to see.', body: `
+pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian companies', desc: 'SaarBI turns your sales, purchase and finance data from Tally, Busy, SQL databases, Excel and Google Sheets into clear dashboards. Every employee sees only the numbers they are allowed to see.', body: `
 <section class="hero">
   <div class="wrap grid">
     <div>
@@ -100,7 +100,7 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
       <p class="lead">Turn your sales, purchase, and financial data into unified, real-time dashboards with role-based access.</p>
       <p class="lead">Business owners get a complete overview of business performance, purchase managers track procurement, salespeople monitor their individual performance, and finance teams manage P&amp;L, GST, ITR, and other key financial insights.</p>
       <div class="btns"><a class="btn" href="contact.html#book">Book a free demo</a><a class="btn ghost" href="demo/" target="_blank" rel="noopener">Try the live demo</a></div>
-      <ul class="points"><li>No software to install</li><li>Works with Excel and Google Sheets</li><li>Amounts in lakh and crore</li></ul>
+      <ul class="points"><li>No software to install</li><li>Works with Tally, Busy, databases and Excel</li><li>Amounts in lakh and crore</li></ul>
     </div>
     ${shot('overview.jpg', 'Sales Dashboard · Overview', 'SaarBI sales overview: sales this year, invoices, clients billed, monthly sales and year on year charts')}
   </div>
@@ -115,7 +115,7 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
   <div class="wrap cards">
     <div class="card"><div class="ico">${icon.chart}</div><h3>Ready-made reports</h3><p>Sales by zone, salesperson, client and product. Targets against achieved. Purchases by supplier. Profit and loss, GST, tax and cash.</p></div>
     <div class="card"><div class="ico">${icon.lock}</div><h3>Everyone sees only their part</h3><p>Give each employee a login. Rahul sees only Rahul's sales. The East zone manager sees only East. You see everything.</p></div>
-    <div class="card"><div class="ico">${icon.upload}</div><h3>From the data you already have</h3><p>Upload your Excel sheet or link a Google Sheet. No need to change how your team works today.</p></div>
+    <div class="card"><div class="ico">${icon.upload}</div><h3>From the data you already have</h3><p>Connect directly to Tally, Busy or your database server, or use Excel and Google Sheets. No need to change how your team works today.</p></div>
     <div class="card"><div class="ico">${icon.rupee}</div><h3>Built for Indian business</h3><p>Lakh and crore, April to March financial years, GST amounts, and the way Indian sales teams are set up.</p></div>
   </div>
 </section>
@@ -126,7 +126,7 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
     <h2>Up and running in a day</h2>
   </div>
   <div class="wrap steps">
-    <div class="step"><h3>Share your data</h3><p class="mute">Upload your sales or purchase register from Excel, or link a Google Sheet.</p></div>
+    <div class="step"><h3>Share your data</h3><p class="mute">We connect to your Tally, Busy or database, or you upload Excel or link a Google Sheet.</p></div>
     <div class="step"><h3>We set up your dashboards</h3><p class="mute">We match your columns and set up the reports your business needs.</p></div>
     <div class="step"><h3>Add your team</h3><p class="mute">Create logins for your employees and choose what each person can see.</p></div>
     <div class="step"><h3>Decide faster</h3><p class="mute">Open SaarBI on any laptop and see where sales stand today.</p></div>
@@ -174,8 +174,13 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
   <div class="wrap center">
     <span class="eyebrow">Your data sources</span>
     <h2>Works with what you use today</h2>
-    <p class="lead">Start with Excel or Google Sheets today. Direct links to your accounting software are on the way.</p>
-    <div class="chips" style="justify-content:center"><span class="chip">Excel (.xlsx)</span><span class="chip">CSV files</span><span class="chip">Google Sheets</span><span class="chip soon">Tally ERP 9 and Prime</span><span class="chip soon">Busy</span><span class="chip soon">SQL databases</span></div>
+    <p class="lead">SaarBI connects directly to your accounting software and database server, so your dashboards show the latest data without anyone exporting files.</p>
+    <h3 style="margin-top:28px">Accounting and billing software</h3>
+    <div class="chips" style="justify-content:center"><span class="chip">Tally Prime</span><span class="chip">Tally ERP 9</span><span class="chip">Busy</span><span class="chip">Marg ERP</span><span class="chip">Zoho Books</span><span class="chip">SAP Business One</span><span class="chip">Other ERP and billing software</span></div>
+    <h3 style="margin-top:28px">Database servers</h3>
+    <div class="chips" style="justify-content:center"><span class="chip">Microsoft SQL Server</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">Oracle</span><span class="chip">MariaDB</span></div>
+    <h3 style="margin-top:28px">Files and sheets</h3>
+    <div class="chips" style="justify-content:center"><span class="chip">Excel (.xlsx)</span><span class="chip">CSV files</span><span class="chip">Google Sheets</span></div>
   </div>
 </section>
 
@@ -184,7 +189,8 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
   <div class="wrap faq">
     <details><summary>Do I need to install anything?</summary><p>No. SaarBI works in your web browser. You and your team just log in.</p></details>
     <details><summary>Can my salespeople see each other's numbers?</summary><p>Only if you allow it. You decide, person by person, which dashboards and which entries they can see.</p></details>
-    <details><summary>We use Tally. Can SaarBI read our data?</summary><p>Today you can export your register from Tally to Excel and upload it. A direct Tally link that updates by itself is coming soon.</p></details>
+    <details><summary>We use Tally. Can SaarBI read our data?</summary><p>Yes. SaarBI connects directly to Tally Prime and Tally ERP 9 (and to Busy) and reads your vouchers and registers, so your dashboards stay up to date by themselves. You can also export to Excel and upload if you prefer.</p></details>
+    <details><summary>Our data is in our own software or database. Can you connect?</summary><p>Yes. We connect to database servers like Microsoft SQL Server, MySQL, PostgreSQL and Oracle with a read-only login, so SaarBI can only read your data and never change it.</p></details>
     <details><summary>Can you make a report that is special to my business?</summary><p>Yes. Tell us what you look at today and we can set up dashboards to match.</p></details>
     <details><summary>How much does it cost?</summary><p>It depends on how many people use it and which reports you need. <a href="pricing.html">See plans</a> or book a demo for a quote.</p></details>
   </div>
@@ -267,7 +273,7 @@ pages.push({ file: 'features.html', title: 'Features: SaarBI sales, purchase, fi
     <div class="card"><div class="ico">${icon.users}</div><h3>Employee logins</h3><p>Every employee gets their own login and password. Forgot password? Reset it with an OTP on their mobile.</p></div>
     <div class="card"><div class="ico">${icon.lock}</div><h3>Roles and access</h3><p>Choose which dashboards a role sees, and which entries inside them, like one zone, one segment or one salesperson.</p></div>
     <div class="card"><div class="ico">${icon.log}</div><h3>Activity log</h3><p>See who logged in, who uploaded data and who changed access.</p></div>
-    <div class="card"><div class="ico">${icon.upload}</div><h3>Excel and Google Sheets</h3><p>Upload a file or link a sheet. SaarBI understands your column names and shows the date of the latest data.</p></div>
+    <div class="card"><div class="ico">${icon.upload}</div><h3>Direct data connections</h3><p>Connect Tally, Busy, your ERP or database server (SQL Server, MySQL, PostgreSQL, Oracle), or upload Excel and Google Sheets. SaarBI shows the date of the latest data.</p></div>
     <div class="card"><div class="ico">${icon.screen}</div><h3>Full screen for meetings</h3><p>Open any chart full screen for your monthly review. Switch any chart to a table in one click.</p></div>
     <div class="card"><div class="ico">${icon.target}</div><h3>Reports made for you</h3><p>Need a report that is special to your business? We set up dashboards for your company's own needs.</p></div>
   </div>
@@ -289,9 +295,9 @@ pages.push({ file: 'pricing.html', title: 'Pricing: SaarBI plans', desc: 'Simple
     <div class="plan"><h3>Starter</h3><p class="mute">For small teams starting with one report.</p><div class="price">Price on request</div><p class="small mute">Monthly or yearly</p>
       ${ticks(['Up to 5 logins', 'One dashboard: Sales, Purchase or Finance', 'Excel and CSV upload', 'Email support'])}<a class="btn ghost" href="contact.html#book">Get a quote</a></div>
     <div class="plan pop"><h3>Business</h3><p class="mute">For growing companies with sales teams.</p><div class="price">Price on request</div><p class="small mute">Monthly or yearly</p>
-      ${ticks(['Up to 25 logins', 'Sales, Purchase and Finance dashboards', 'Excel, CSV and Google Sheets', 'Roles and access for each employee', 'Targets and activity log', 'Phone and WhatsApp support'])}<a class="btn" href="contact.html#book">Book a demo</a></div>
+      ${ticks(['Up to 25 logins', 'Sales, Purchase and Finance dashboards', 'Tally, Busy, Excel and Google Sheets', 'Roles and access for each employee', 'Targets and activity log', 'Phone and WhatsApp support'])}<a class="btn" href="contact.html#book">Book a demo</a></div>
     <div class="plan"><h3>Enterprise</h3><p class="mute">For larger companies with special needs.</p><div class="price">Custom</div><p class="small mute">Yearly</p>
-      ${ticks(['Unlimited logins', 'Reports made for your business', 'Direct Tally and Busy link (coming soon)', 'Help with setting up your data', 'Priority support'])}<a class="btn ghost" href="contact.html#book">Talk to us</a></div>
+      ${ticks(['Unlimited logins', 'Reports made for your business', 'Direct Tally, Busy and database link', 'Help with setting up your data', 'Priority support'])}<a class="btn ghost" href="contact.html#book">Talk to us</a></div>
   </div>
   <div class="wrap"><p class="center mute small" style="margin-top:28px">Need more logins? Add extra users to any plan.</p></div>
 </section>
