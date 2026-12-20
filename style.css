@@ -1,6 +1,7 @@
 /* SaarBI marketing site. Same look as the app: forest green, teal, burnt orange, warm ink. No blue. */
 [hidden]{display:none!important}
 :root{
+  color-scheme:only light;
   --green:#14532d; --green-2:#166534; --teal:#0f766e; --orange:#c2410c; --orange-2:#9a3412;
   --ink:#1c1917; --mute:#57534e; --line:#e7e5e4; --card:#f5f5f4; --tint:#ecfdf3; --bg:#ffffff;
   --radius:14px; --max:1140px;
