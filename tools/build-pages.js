@@ -112,7 +112,7 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
     <p class="lead">Most companies still build sales reports by hand in Excel every month. SaarBI does it for you, the same way every time, and keeps it up to date.</p>
   </div>
   <div class="wrap cards">
-    <div class="card"><div class="ico">${icon.chart}</div><h3>Ready-made reports</h3><p>Sales by zone, salesperson, client, product and city. Targets against achieved. New clients against existing. Purchases by supplier and item group.</p></div>
+    <div class="card"><div class="ico">${icon.chart}</div><h3>Ready-made reports</h3><p>Sales by zone, salesperson, client and product. Targets against achieved. Purchases by supplier. Profit and loss, GST, tax and cash.</p></div>
     <div class="card"><div class="ico">${icon.lock}</div><h3>Everyone sees only their part</h3><p>Give each employee a login. Rahul sees only Rahul's sales. The East zone manager sees only East. You see everything.</p></div>
     <div class="card"><div class="ico">${icon.upload}</div><h3>From the data you already have</h3><p>Upload your Excel sheet or link a Google Sheet. No need to change how your team works today.</p></div>
     <div class="card"><div class="ico">${icon.rupee}</div><h3>Built for Indian business</h3><p>Lakh and crore, April to March financial years, GST amounts, and the way Indian sales teams are set up.</p></div>
@@ -145,8 +145,20 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
   </div>
 </section>
 
-<section class="tint">
+<section class="alt">
   <div class="wrap split rev">
+    <div class="txt">
+      <span class="eyebrow">Finance</span>
+      <h2>Profit, GST, tax and cash, without waiting for month end</h2>
+      <p class="mute">Your finance team sees profit and loss, expenses, GST, income tax and TDS, cash and bank, and what is due to collect and pay, all in one place.</p>
+      <ul class="ticks"><li>Profit and loss by month, against last year</li><li>GST on sales against input credit, like GSTR-3B</li><li>Overdue amounts from customers and bills to pay</li><li>A branch accountant can see only their own branch</li></ul>
+    </div>
+    ${shot('finance.jpg', 'Finance Dashboard · Overview', 'Finance overview with sales, gross profit, profit before tax, cash and bank, amounts to collect and pay, and monthly charts')}
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap split">
     <div class="txt">
       <span class="eyebrow">Access control</span>
       <h2>Your data stays private, even inside your company</h2>
@@ -179,12 +191,12 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
 ${cta}` });
 
 // ---------------- FEATURES ----------------
-pages.push({ file: 'features.html', title: 'Features: SaarBI sales, purchase and access control dashboards', desc: 'Ready-made sales and purchase dashboards, employee logins with role based access, Excel and Google Sheets data, and custom reports for your business.', body: `
+pages.push({ file: 'features.html', title: 'Features: SaarBI sales, purchase, finance and access control dashboards', desc: 'Ready-made sales, purchase and finance dashboards, employee logins with role based access, Excel and Google Sheets data, and custom reports for your business.', body: `
 <section class="hero" style="padding-bottom:72px">
   <div class="wrap">
     <span class="eyebrow">Features</span>
     <h1>Everything you need to see your business clearly</h1>
-    <p class="lead">Ready-made dashboards for sales and purchase, logins for your whole team, and full control over who sees what.</p>
+    <p class="lead">Ready-made dashboards for sales, purchase and finance, logins for your whole team, and full control over who sees what.</p>
     <div class="btns"><a class="btn" href="contact.html#book">Book a free demo</a><a class="btn ghost" href="demo/" target="_blank" rel="noopener">Try the live demo</a></div>
   </div>
 </section>
@@ -229,6 +241,25 @@ pages.push({ file: 'features.html', title: 'Features: SaarBI sales, purchase and
   </div>
 </section>
 
+<section class="tint">
+  <div class="wrap split rev">
+    <div class="txt">
+      <span class="eyebrow">Finance dashboard</span>
+      <h2>Seven pages for your finance team</h2>
+      <ul class="ticks">
+        <li><b>Overview:</b> sales, profit, cash, dues and taxes at a glance</li>
+        <li><b>Profit and loss:</b> income, costs and profit, line by line, against last year</li>
+        <li><b>Expenses:</b> what the company spends on, month by month</li>
+        <li><b>GST:</b> GST on sales, input credit and cash paid, like GSTR-3B</li>
+        <li><b>Income tax and TDS:</b> estimated tax, advance tax instalments, TDS cut and deposited</li>
+        <li><b>Cash and bank:</b> money in and out, and the balance in each account</li>
+        <li><b>To collect and pay:</b> overdue customers and bills due</li>
+      </ul>
+    </div>
+    ${shot('gst.jpg', 'Finance Dashboard · GST', 'GST page with GST on sales, input credit, GST paid in cash and amount due')}
+  </div>
+</section>
+
 <section class="alt">
   <div class="wrap center"><span class="eyebrow">For the whole company</span><h2>Built for owners, managers and teams</h2></div>
   <div class="wrap cards">
@@ -255,9 +286,9 @@ pages.push({ file: 'pricing.html', title: 'Pricing: SaarBI plans', desc: 'Simple
 <section style="padding-top:24px">
   <div class="wrap plans">
     <div class="plan"><h3>Starter</h3><p class="mute">For small teams starting with one report.</p><div class="price">Price on request</div><p class="small mute">Monthly or yearly</p>
-      ${ticks(['Up to 5 logins', 'Sales or Purchase dashboard', 'Excel and CSV upload', 'Email support'])}<a class="btn ghost" href="contact.html#book">Get a quote</a></div>
+      ${ticks(['Up to 5 logins', 'One dashboard: Sales, Purchase or Finance', 'Excel and CSV upload', 'Email support'])}<a class="btn ghost" href="contact.html#book">Get a quote</a></div>
     <div class="plan pop"><h3>Business</h3><p class="mute">For growing companies with sales teams.</p><div class="price">Price on request</div><p class="small mute">Monthly or yearly</p>
-      ${ticks(['Up to 25 logins', 'Sales and Purchase dashboards', 'Excel, CSV and Google Sheets', 'Roles and access for each employee', 'Targets and activity log', 'Phone and WhatsApp support'])}<a class="btn" href="contact.html#book">Book a demo</a></div>
+      ${ticks(['Up to 25 logins', 'Sales, Purchase and Finance dashboards', 'Excel, CSV and Google Sheets', 'Roles and access for each employee', 'Targets and activity log', 'Phone and WhatsApp support'])}<a class="btn" href="contact.html#book">Book a demo</a></div>
     <div class="plan"><h3>Enterprise</h3><p class="mute">For larger companies with special needs.</p><div class="price">Custom</div><p class="small mute">Yearly</p>
       ${ticks(['Unlimited logins', 'Reports made for your business', 'Direct Tally and Busy link (coming soon)', 'Help with setting up your data', 'Priority support'])}<a class="btn ghost" href="contact.html#book">Talk to us</a></div>
   </div>

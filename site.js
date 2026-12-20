@@ -2,7 +2,7 @@
 const SITE = {
   phone: '',          // e.g. '+91 98765 43210'  (shown on the site; leave '' to hide)
   whatsapp: '',       // digits only with country code, e.g. '919876543210'
-  email: '',          // e.g. 'hello@saarbi.in'
+  email: 'info@saarbi.in',
   // Where demo requests go. Leave '' until a form service is set up:
   // the form then opens WhatsApp (or email) with the details filled in.
   // Later: a Web3Forms / Formspree endpoint, or our own app.saarbi.in/api/enquiry.
