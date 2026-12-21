@@ -136,7 +136,7 @@ pages.push({ file: 'index.html', title: 'SaarBI: Business dashboards for Indian 
     <div class="step"><h3>Share your data</h3><p class="mute">We connect to your Tally, Busy or database, or you upload Excel or link a Google Sheet.</p></div>
     <div class="step"><h3>We set up your dashboards</h3><p class="mute">We match your columns and set up the reports your business needs.</p></div>
     <div class="step"><h3>Add your team</h3><p class="mute">Create logins for your employees and choose what each person can see.</p></div>
-    <div class="step"><h3>Decide faster</h3><p class="mute">Open SaarBI on any laptop and see where sales stand today.</p></div>
+    <div class="step"><h3>Decide faster</h3><p class="mute">Open SaarBI on any laptop or smartphone and see where sales stand today.</p></div>
   </div>
 </section>
 
