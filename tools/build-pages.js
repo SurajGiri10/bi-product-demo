@@ -18,7 +18,9 @@ const icon = {
   mail: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>',
   chat: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>'
 };
-const markSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="3" stroke-linecap="round"><path d="M5 19V13M12 19V5M19 19v-9"/></svg>';
+// SaarBI logo: lotus ring (8 petals around an orange centre) inside a circle
+const lotus = (bg, fg, ac) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="${bg}"/><g transform="translate(8.6 8.6) scale(.64)" fill="none" stroke="${fg}" stroke-width="2.6">${[0,45,90,135,180,225,270,315].map(r => `<ellipse cx="24" cy="14" rx="5.2" ry="10" transform="rotate(${r} 24 24)"/>`).join('')}<circle cx="24" cy="24" r="3.8" fill="${ac}" stroke="none"/></g></svg>`;
+const markSvg = lotus('#ffffff', '#14532d', '#ea580c').replace('<svg ', '<svg width="36" height="36" aria-hidden="true" ');
 
 const NAV = [['index.html', 'Home'], ['features.html', 'Features'], ['pricing.html', 'Pricing'], ['about.html', 'About'], ['contact.html', 'Contact']];
 
@@ -37,10 +39,11 @@ function page({ file, title, desc, body }) {
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${DOMAIN}/img/overview.jpg">
+<meta property="og:image" content="${DOMAIN}/img/share.jpg">
 <meta name="theme-color" content="#14532d">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -420,7 +423,8 @@ const clean = html => html.replace(/href="([a-z0-9-]+)\.html(#[a-z0-9-]+)?"/g, (
   .replace(/(href|src)="(style\.css|site\.js|favicon\.svg|img\/|demo\/)/g, '$1="/$2');
 for (const p of pages) fs.writeFileSync(path.join(OUT, p.file), clean(page(p)));
 fs.writeFileSync(path.join(OUT, '404.html'), clean(page({ file: '404.html', title: 'Page not found: SaarBI', desc: 'Page not found', body: `<section class="center"><div class="wrap"><h1>Page not found</h1><p class="lead">This page does not exist. It may have moved.</p><div class="btns" style="justify-content:center"><a class="btn" href="/">Go to the home page</a></div></div></section>` })));
-fs.writeFileSync(path.join(OUT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#14532d"/><path d="M9 24v-7M16 24V9M23 24v-10" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>`);
+fs.writeFileSync(path.join(OUT, 'favicon.svg'), lotus('#14532d', '#ffffff', '#fb923c'));
+fs.writeFileSync(path.join(OUT, 'img', 'logo.svg'), lotus('#14532d', '#ffffff', '#fb923c'));
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /demo/\nSitemap: ${DOMAIN}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + pages.map(p => `  <url><loc>${DOMAIN}/${p.file === 'index.html' ? '' : p.file.replace('.html', '')}</loc></url>`).join('\n') + `\n</urlset>\n`);
 console.log('built', pages.length, 'pages');
